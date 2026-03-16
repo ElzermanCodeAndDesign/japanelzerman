@@ -126,6 +126,31 @@ function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   )
 }
 
+function RestaurantAccordion({ restaurants }: { restaurants: Restaurant[] }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="border-t border-gray-200 mt-4 pt-3">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between min-h-[44px] py-1 text-left active:opacity-70 transition-opacity"
+      >
+        <span className="text-sm font-semibold text-gray-700">
+          🍽️ Top 3 eettips in de buurt
+        </span>
+        <ChevronIcon open={open} />
+      </button>
+      {open && (
+        <div className="space-y-2 mt-2">
+          {restaurants.map((r, i) => (
+            <RestaurantCard key={i} restaurant={r} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function DayCard({ day }: { day: Day }) {
   const [open, setOpen] = useState(false)
 
@@ -155,16 +180,7 @@ function DayCard({ day }: { day: Day }) {
           </div>
 
           {day.restaurants.length > 0 && (
-            <div className="border-t border-gray-200 mt-4 pt-4">
-              <h4 className="text-sm font-semibold text-gray-700 mb-3">
-                🍽️ Top 3 eettips in de buurt
-              </h4>
-              <div className="space-y-2">
-                {day.restaurants.map((r, i) => (
-                  <RestaurantCard key={i} restaurant={r} />
-                ))}
-              </div>
-            </div>
+            <RestaurantAccordion restaurants={day.restaurants} />
           )}
         </div>
       )}
