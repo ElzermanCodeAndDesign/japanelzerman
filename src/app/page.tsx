@@ -1,101 +1,275 @@
-import Image from "next/image";
+'use client'
+
+import { useState, useRef } from 'react'
+import {
+  days,
+  todoItems,
+  regionConfig,
+  tagConfig,
+  type Day,
+  type TimeSlot,
+  type Restaurant,
+} from '../../data/tripData'
+
+function mapsLink(query: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      className={`w-5 h-5 text-gray-400 transition-transform duration-200 flex-shrink-0 ${
+        open ? 'rotate-180' : ''
+      }`}
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={2}
+      stroke="currentColor"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+    </svg>
+  )
+}
+
+function Tag({ tag }: { tag: string }) {
+  const config = tagConfig[tag]
+  if (!config) return null
+  return (
+    <span
+      className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${config.bg} ${config.text}`}
+    >
+      {config.icon} {tag}
+    </span>
+  )
+}
+
+function RegionBadge({ region }: { region: Day['region'] }) {
+  const config = regionConfig[region]
+  return (
+    <span
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.bg} ${config.text}`}
+    >
+      {config.label}
+    </span>
+  )
+}
+
+function SlotRow({ slot }: { slot: TimeSlot }) {
+  return (
+    <div className="py-3 first:pt-0">
+      <div className="flex gap-3">
+        <div className="w-[72px] flex-shrink-0 text-sm text-gray-500 font-medium pt-0.5">
+          {slot.time}
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-start gap-1.5">
+            <span className="text-sm font-semibold text-gray-900">{slot.title}</span>
+            {slot.mapsQuery && (
+              <a
+                href={mapsLink(slot.mapsQuery)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] text-gray-400 hover:text-gray-600 flex-shrink-0"
+              >
+                ↗ Maps
+              </a>
+            )}
+            {slot.bookUrl && (
+              <a
+                href={slot.bookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] text-gray-400 hover:text-gray-600 flex-shrink-0"
+              >
+                ↗ Boeken
+              </a>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-1 mt-1">
+            {slot.tags.map((t) => (
+              <Tag key={t} tag={t} />
+            ))}
+          </div>
+          {slot.note && <p className="text-sm text-gray-600 mt-1.5 leading-relaxed">{slot.note}</p>}
+          {slot.tip && (
+            <div className="mt-2 border-l-2 border-amber-400 bg-amber-50 rounded-r-lg px-3 py-2">
+              <p className="text-xs text-amber-800 leading-relaxed">{slot.tip}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
+  return (
+    <div className="border border-gray-100 rounded-lg p-3 bg-gray-50/50">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-gray-900">{restaurant.name}</span>
+            <span className="text-[11px] text-gray-400">{restaurant.type}</span>
+          </div>
+          <p className="text-xs text-gray-600 mt-1 leading-relaxed">{restaurant.tip}</p>
+        </div>
+        <a
+          href={restaurant.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] text-gray-400 hover:text-gray-600 flex-shrink-0 mt-0.5"
+        >
+          ↗ Maps
+        </a>
+      </div>
+    </div>
+  )
+}
+
+function DayCard({ day }: { day: Day }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center gap-3 px-4 py-3.5 text-left min-h-[56px] active:bg-gray-50 transition-colors"
+      >
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs text-gray-400 font-medium">{day.date}</span>
+            <RegionBadge region={day.region} />
+          </div>
+          <h3 className="text-[15px] font-semibold text-gray-900 mt-0.5 truncate">{day.title}</h3>
+          <p className="text-xs text-gray-500 truncate">{day.subtitle}</p>
+        </div>
+        <ChevronIcon open={open} />
+      </button>
+
+      {open && (
+        <div className="px-4 pb-4 border-t border-gray-100">
+          <div className="divide-y divide-gray-100 mt-3">
+            {day.slots.map((slot, i) => (
+              <SlotRow key={i} slot={slot} />
+            ))}
+          </div>
+
+          {day.restaurants.length > 0 && (
+            <div className="border-t border-gray-200 mt-4 pt-4">
+              <h4 className="text-sm font-semibold text-gray-700 mb-3">
+                🍽️ Top 3 eettips in de buurt
+              </h4>
+              <div className="space-y-2">
+                {day.restaurants.map((r, i) => (
+                  <RestaurantCard key={i} restaurant={r} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TodoSection() {
+  const [checked, setChecked] = useState<Record<number, boolean>>({})
+
+  return (
+    <div className="border border-gray-200 rounded-xl bg-white p-4">
+      <h3 className="text-base font-semibold text-gray-900 mb-3">📋 Nog te regelen</h3>
+      <div className="space-y-2">
+        {todoItems.map((item, i) => (
+          <label
+            key={i}
+            className="flex items-start gap-3 min-h-[44px] py-1 cursor-pointer"
+          >
+            <input
+              type="checkbox"
+              checked={checked[i] || false}
+              onChange={() => setChecked((prev) => ({ ...prev, [i]: !prev[i] }))}
+              className="mt-1 w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 flex-shrink-0"
+            />
+            <span
+              className={`text-sm leading-relaxed ${
+                checked[i] ? 'line-through text-gray-400' : 'text-gray-700'
+              } ${item.urgent ? 'font-semibold' : ''}`}
+            >
+              {item.text}
+              {item.urgent && (
+                <span className="ml-1.5 text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full font-medium">
+                  URGENT
+                </span>
+              )}
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const regions = ['okinawa', 'hiroshima', 'alps', 'tokyo'] as const
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const scrollToRegion = (region: string) => {
+    sectionRefs.current[region]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const grouped = regions.map((r) => ({
+    region: r,
+    days: days.filter((d) => d.region === r),
+  }))
+
+  return (
+    <main className="max-w-lg mx-auto px-4 pb-8">
+      {/* Header */}
+      <header className="pt-8 pb-6 text-center">
+        <h1 className="text-2xl font-bold text-gray-900">🇯🇵 Japan 2026</h1>
+        <p className="text-sm text-gray-500 mt-1">20 april – 4 mei · Familie reis</p>
+        <div className="flex flex-wrap justify-center gap-2 mt-4">
+          {regions.map((r) => {
+            const config = regionConfig[r]
+            return (
+              <button
+                key={r}
+                onClick={() => scrollToRegion(r)}
+                className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium ${config.bg} ${config.text} active:opacity-70 transition-opacity`}
+              >
+                {config.label}
+              </button>
+            )
+          })}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Day cards grouped by region */}
+      <div className="space-y-6">
+        {grouped.map(({ region, days: regionDays }) => (
+          <section
+            key={region}
+            ref={(el) => { sectionRefs.current[region] = el }}
+          >
+            <div className="space-y-3">
+              {regionDays.map((day, i) => (
+                <DayCard key={`${region}-${i}`} day={day} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* Checklist */}
+      <div className="mt-8">
+        <TodoSection />
+      </div>
+
+      {/* Footer */}
+      <footer className="mt-8 pb-4 text-center">
+        <p className="text-xs text-gray-400">Reis van Ruben & familie · April–Mei 2026</p>
       </footer>
-    </div>
-  );
+    </main>
+  )
 }
