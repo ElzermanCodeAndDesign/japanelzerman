@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Japan 2027 — Familie Reis",
-  description: "Reisschema Japan 21 april – 10 mei 2027",
+  description: "Reisschema Japan 23 april – 10 mei 2027",
 };
 
 export default function RootLayout({
