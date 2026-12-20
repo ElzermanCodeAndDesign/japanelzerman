@@ -225,7 +225,8 @@ function TodoSection() {
   )
 }
 
-const regions = ['okinawa', 'hiroshima', 'alps', 'tokyo'] as const
+// Order of first visit; the header buttons scroll to a region's first stay.
+const regions = ['tokyo', 'alps', 'kanazawa', 'hiroshima', 'onomichi', 'shimoda'] as const
 
 export default function Home() {
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
@@ -234,17 +235,21 @@ export default function Home() {
     sectionRefs.current[region]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const grouped = regions.map((r) => ({
-    region: r,
-    days: days.filter((d) => d.region === r),
-  }))
+  // Days stay in travel order: each run of days in one region is a section.
+  // A region can come back (Tokyo is visited three times).
+  const grouped = days.reduce<{ region: Day['region']; days: Day[] }[]>((acc, day) => {
+    const last = acc[acc.length - 1]
+    if (last && last.region === day.region) last.days.push(day)
+    else acc.push({ region: day.region, days: [day] })
+    return acc
+  }, [])
 
   return (
     <main className="max-w-lg mx-auto px-4 pb-8">
       {/* Header */}
       <header className="pt-8 pb-6 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">🇯🇵 Japan 2026</h1>
-        <p className="text-sm text-gray-500 mt-1">20 april – 4 mei · Familie reis</p>
+        <h1 className="text-2xl font-bold text-gray-900">🇯🇵 Japan 2027</h1>
+        <p className="text-sm text-gray-500 mt-1">21 april – 10 mei 2027 · Familie reis</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           {regions.map((r) => {
             const config = regionConfig[r]
@@ -263,10 +268,14 @@ export default function Home() {
 
       {/* Day cards grouped by region */}
       <div className="space-y-6">
-        {grouped.map(({ region, days: regionDays }) => (
+        {grouped.map(({ region, days: regionDays }, index) => (
           <section
-            key={region}
-            ref={(el) => { sectionRefs.current[region] = el }}
+            key={`${region}-${index}`}
+            ref={(el) => {
+              if (grouped.findIndex((g) => g.region === region) === index) {
+                sectionRefs.current[region] = el
+              }
+            }}
           >
             <div className="space-y-3">
               {regionDays.map((day, i) => (
@@ -284,7 +293,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="mt-8 pb-4 text-center">
-        <p className="text-xs text-gray-400">Reis van Ruben & familie · April–Mei 2026</p>
+        <p className="text-xs text-gray-400">Reis van Ruben & familie · April–Mei 2027</p>
       </footer>
     </main>
   )
