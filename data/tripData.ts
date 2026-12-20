@@ -27,6 +27,7 @@ export interface Day {
 export interface TodoItem {
   text: string
   urgent?: boolean
+  url?: string
 }
 
 function mapsUrl(query: string): string {
@@ -35,34 +36,47 @@ function mapsUrl(query: string): string {
 
 export const days: Day[] = [
   // ═══════════════════════════════════════
-  // TOKYO (22–24 apr)
+  // TOKYO (24–25 apr)
   // ═══════════════════════════════════════
   {
-    date: '21 apr',
+    date: '23 apr',
     title: '✈️ Vertrek uit Amsterdam',
-    subtitle: 'Vlucht Amsterdam → Tokyo',
+    subtitle: 'Schiphol → Wenen → Tokyo',
     region: 'tokyo',
     slots: [
       {
-        time: 'Vlucht',
-        title: '✈️ Vlucht Amsterdam → Tokyo',
+        time: '09:55',
+        title: '✈️ OS312 Amsterdam → Wenen',
         tags: ['transit'],
-        note: 'Vluchtgegevens: nog te boeken. Aankomst in Tokyo op 22 april.',
+        note: 'Vertrek Schiphol 09:55, aankomst Wenen 11:45 (Terminal 3). Uitgevoerd door airBaltic. Overstap 1u45.',
+      },
+      {
+        time: '13:30',
+        title: '✈️ OS25 Wenen → Tokyo Narita',
+        tags: ['transit'],
+        note: 'Austrian Airlines, vertrek Wenen 13:30. Aankomst Narita Terminal 1 op 24 april om 08:50.',
+        tip: '⚡ Per persoon 1 ruimbagage, 1 handbagage en 1 persoonlijk item. Stoelen zijn nog niet gekozen.',
       },
     ],
     restaurants: [],
   },
   {
-    date: '22 apr',
-    title: '🎮 Aankomst Tokyo + Akihabara avond',
-    subtitle: 'Neon, anime & arcades',
+    date: '24 apr',
+    title: '🛬 Aankomst Tokyo + Akihabara avond',
+    subtitle: 'Landen 08:50 → rustige dag → neon',
     region: 'tokyo',
     slots: [
       {
-        time: 'Middag',
-        title: '🛬 Aankomst Tokyo → check-in',
+        time: '08:50',
+        title: '🛬 Aankomst Narita Terminal 1',
         tags: ['transit'],
-        note: 'Narita of Haneda — vlucht nog te boeken. Inchecken en rustig aan na de lange reis.',
+        note: 'Douane en bagage, daarna met de trein de stad in. Koffers afgeven bij het hotel; inchecken kan meestal pas in de middag.',
+      },
+      {
+        time: 'Middag',
+        title: '😴 Rustig aan + check-in',
+        tags: ['food'],
+        note: 'Lunch in de buurt, een rondje lopen en proberen wakker te blijven tot de avond.',
       },
       {
         time: 'Avond',
@@ -93,161 +107,53 @@ export const days: Day[] = [
       },
     ],
   },
-  {
-    date: '23 apr',
-    title: '🚴 Asakusa + Fietstour + Yanaka',
-    subtitle: 'Senso-ji ochtend → bike tour backstreets → oud-Tokyo',
-    region: 'tokyo',
-    slots: [
-      {
-        time: '07:30',
-        title: '⛩️ Senso-ji Temple — vroeg!',
-        tags: ['must-see'],
-        note: 'Tokyo\'s oudste tempel. Kaminarimon Gate, Nakamise shopping. Omikuji lot trekken. Huurkimono mogelijk.',
-        mapsQuery: 'Senso-ji Temple Asakusa Tokyo',
-      },
-      {
-        time: '09:30',
-        title: '🚴 Guided bike tour — Asakusa backstreets',
-        tags: ['cycling'],
-        note: 'MagicalTrip of byFood. ~5u, 15km. Ryogoku Sumo district, Fukagawa Edo buurt, lokale gids.',
-        tip: '⚡ Minimumleeftijd 15 jaar. Boek via magical-trip.com of byfood.com. ~¥7.000 p.p.',
-        bookUrl: 'https://www.magical-trip.com/',
-      },
-      {
-        time: '~15:00',
-        title: '🏘️ Yanaka + Nezu — oud-Tokyo',
-        tags: ['culture'],
-        note: 'Edo-periode straatjes, houten huizen, 70+ tempels. Yanaka Ginza shopping street.',
-        mapsQuery: 'Yanaka Tokyo',
-      },
-      {
-        time: 'Avond',
-        title: 'Diner in Yanaka',
-        tags: ['food'],
-        note: 'Kleine lokale izakaya\'s. Rustiger en goedkoper dan toeristische gebieden.',
-      },
-    ],
-    restaurants: [
-      {
-        name: '🍜 Nakamise Street food walk',
-        type: 'Street food',
-        tip: 'Eet tijdens het lopen: taikyaki (visvormige wafels), ningyo-yaki, dango. Budget: ¥500–1500.',
-        mapsUrl: mapsUrl('Nakamise Street Asakusa Tokyo'),
-      },
-      {
-        name: '🍶 Yanaka Beer Hall',
-        type: 'Izakaya',
-        tip: 'Vintage izakaya in oud-Tokyo. Lokaal bier, yakitori, retro sfeer in het hart van Yanaka.',
-        mapsUrl: mapsUrl('Yanaka Beer Hall Tokyo'),
-      },
-      {
-        name: '🍱 Kappabashi Dori eetplek',
-        type: 'Bento',
-        tip: 'Koop een bento bij een lokale keukenwinkel. Eetbaar Japans design.',
-        mapsUrl: mapsUrl('Kappabashi Street Asakusa Tokyo'),
-      },
-    ],
-  },
 
   // ═══════════════════════════════════════
-  // MATSUMOTO / TAKAYAMA (24–28 apr)
+  // MATSUMOTO / TAKAYAMA (25–28 apr)
   // ═══════════════════════════════════════
   {
-    date: '24 apr',
-    title: '🚆 Tokyo → Matsumoto',
-    subtitle: 'Limited express → kasteel → soba',
+    date: '25 apr',
+    title: '🏯 Tokyo → Matsumoto → Takayama',
+    subtitle: 'Limited express → kasteel → huurauto → bergrit',
     region: 'alps',
     slots: [
       {
         time: 'Ochtend',
         title: '🚆 Limited express Azusa → Matsumoto',
         tags: ['transit'],
-        note: 'Rechtstreeks vanaf Shinjuku, ruim 2,5 uur de bergen in. Vertrektijd nog checken.',
+        note: 'Rechtstreeks vanaf Shinjuku, ruim 2,5 uur de bergen in. Neem een vroege trein. Vertrektijd nog checken.',
         tip: '⚡ Stoelen vooraf reserveren — de Azusa heeft alleen gereserveerde plaatsen.',
       },
       {
         time: 'Middag',
-        title: '🍜 Soba lunch',
+        title: '🍜 Soba lunch + Nawate Street',
         tags: ['food'],
-        note: 'Matsumoto ligt in Nagano, het soba-hart van Japan. Koude zaru soba met tempura is de klassieker.',
+        note: 'Matsumoto ligt in Nagano, het soba-hart van Japan. Koude zaru soba met tempura is de klassieker. Daarna door het kikker-thema straatje.',
+        mapsQuery: 'Nawate Street Matsumoto',
       },
       {
         time: 'Middag',
-        title: '🏯 Matsumoto Castle + Nawate Street',
+        title: '🏯 Matsumoto Castle',
         tags: ['must-see'],
         note: 'Nationaal erfgoed — "Kraaikasteel" met slotgracht en koi. Openingstijden nog checken.',
         mapsQuery: 'Matsumoto Castle',
       },
       {
-        time: 'Avond',
-        title: '♨️ Check-in Tabist Yazeyuku + Asama Onsen',
-        tags: ['onsen'],
-        note: 'Asama Onsen op ~20 min busrit. Perfecte avond na reisdag.',
-      },
-    ],
-    restaurants: [
-      {
-        name: '🍜 Kobayashi Soba',
-        type: 'Soba',
-        tip: 'Klassieke soba-zaak vlak bij Nawate Street. Zaru soba met tempura.',
-        mapsUrl: mapsUrl('Kobayashi Soba Matsumoto'),
-      },
-      {
-        name: '🥟 Oyaki op Nawate Street',
-        type: 'Street food',
-        tip: 'Gestoomde of gebakken deegbolletjes met groente of zoete bonen. Typisch Nagano, eet ze warm uit de hand.',
-        mapsUrl: mapsUrl('Nawate Street Matsumoto oyaki'),
-      },
-      {
-        name: '🍶 Nakamachi Street',
-        type: 'Izakaya & cafés',
-        tip: 'Straat met zwart-witte pakhuizen (kura) vol kleine restaurants en cafés. Kies op gevoel.',
-        mapsUrl: mapsUrl('Nakamachi Street Matsumoto'),
-      },
-    ],
-  },
-  {
-    date: '25 apr',
-    title: '🏯 Matsumoto + rijden naar Takayama',
-    subtitle: 'Huurauto ophalen → bergrit → Sanmachi',
-    region: 'alps',
-    slots: [
-      {
-        time: '08:00',
-        title: '🍜 Nawate Street + ontbijt',
-        tags: ['food'],
-        note: 'Lokale soba en oyaki. Rustig \'s ochtends. Kikker-thema straatje.',
-        mapsQuery: 'Nawate Street Matsumoto',
-      },
-      {
-        time: '~10:30',
+        time: 'Middag',
         title: '🚗 Huurauto ophalen Matsumoto',
         tags: ['transit'],
         note: 'Plan 45–60 min voor de auto. Internationaal rijbewijs mee!',
       },
       {
-        time: '~12:00',
+        time: 'Middag',
         title: '🚗 Rijden Matsumoto → Takayama',
         tags: ['transit'],
         note: '~2,5u door de Japanse Alpen. Prachtig uitzicht.',
-      },
-      {
-        time: '~15:00',
-        title: '♨️ Check-in Tokyu Stay Musubinoyu',
-        tags: ['onsen'],
-        note: '',
-      },
-      {
-        time: '16:00',
-        title: '🏘️ Sanmachi Suji — Edo straatjes',
-        tags: ['must-see'],
-        note: 'Hida beef sushi 🥩, mitarashi dango 🍡, matcha soft serve 🍦, sake tasting 🍶.',
-        mapsQuery: 'Sanmachi Suji Takayama',
+        tip: '⚡ Vertrek op tijd, zodat de bergrit bij daglicht is.',
       },
       {
         time: 'Avond',
-        title: '♨️ Musubinoyu Onsen + diner',
+        title: '♨️ Check-in Tokyu Stay Musubinoyu + onsen + diner',
         tags: ['onsen'],
         note: '',
       },
@@ -306,6 +212,13 @@ export const days: Day[] = [
         title: '🛕 Lunch + Higashiyama Tempel Walk',
         tags: ['hike'],
         note: '12 tempels en schrijnen. ~2 km. Rustig en mooi.',
+      },
+      {
+        time: '16:00',
+        title: '🏘️ Sanmachi Suji — Edo straatjes',
+        tags: ['must-see'],
+        note: 'Hida beef sushi 🥩, mitarashi dango 🍡, matcha soft serve 🍦, sake tasting 🍶.',
+        mapsQuery: 'Sanmachi Suji Takayama',
       },
       {
         time: 'Avond',
@@ -600,88 +513,25 @@ export const days: Day[] = [
   },
 
   // ═══════════════════════════════════════
-  // ONOMICHI (1–3 mei)
+  // ONOMICHI (1–2 mei)
   // ═══════════════════════════════════════
   {
     date: '1 mei',
-    title: '⛩️ Hiroshima → Onomichi',
-    subtitle: 'Korte treinrit → tempelwandeling → steegjes → ramen',
+    title: '🚴 Hiroshima → Onomichi + Shimanami Kaido',
+    subtitle: 'Vroege trein → e-bike naar Setoda → ferry terug',
     region: 'onomichi',
     slots: [
       {
-        time: 'Ochtend',
-        title: '🏯 Hiroshima Castle (optioneel)',
-        tags: ['culture'],
-        note: 'Samoerai kasteel met museum, 20 min van Peace Park.',
-        mapsQuery: 'Hiroshima Castle',
-      },
-      {
-        time: 'Ochtend',
+        time: 'Vroeg',
         title: '🚆 Trein Hiroshima → Onomichi',
         tags: ['transit'],
-        note: 'Rechtstreeks met de JR Sanyo-lijn, of Shinkansen tot Mihara en daar overstappen. Tijden nog checken.',
+        note: 'Rechtstreeks met de JR Sanyo-lijn, of Shinkansen tot Mihara en daar overstappen. Koffers afgeven bij het hotel. Tijden nog checken.',
       },
-      {
-        time: 'Middag',
-        title: '🍜 Onomichi ramen — lunch',
-        tags: ['food'],
-        note: 'Sojabouillon met vis, platte noedels en stukjes varkensvet. Simpel en verslavend.',
-      },
-      {
-        time: 'Middag',
-        title: '🚡 Senko-ji + ropeway',
-        tags: ['must-see'],
-        note: 'Met de kabelbaan de heuvel op: uitzicht over de Seto Binnenzee en de eilanden. De rode tempel hangt tegen de rots.',
-        tip: '⚡ Ropeway-tijden en prijs nog checken. Lopend naar beneden is het leukst.',
-        mapsQuery: 'Senkoji Temple Onomichi',
-      },
-      {
-        time: 'Middag',
-        title: '🐈 Tempelwandeling + Kattensteegje',
-        tags: ['hike'],
-        note: 'Te voet omlaag over smalle trappen en door steegjes langs oude tempels. In Neko no Hosomichi zitten overal katten — echte en geschilderde.',
-        mapsQuery: 'Neko no Hosomichi Onomichi',
-      },
-      {
-        time: 'Avond',
-        title: '🌅 Havenkade + Onomichi U2',
-        tags: ['food'],
-        note: 'Oud pakhuis aan het water met restaurant, bakkerij en fietshotel. Sunset over het kanaal naar Mukaishima.',
-        mapsQuery: 'Onomichi U2',
-      },
-    ],
-    restaurants: [
-      {
-        name: '🍜 Onomichi Ramen Ichibankan',
-        type: 'Onomichi ramen',
-        tip: 'Bekendste ramenzaak aan de kade. Wachtrij in Golden Week — kom buiten de piekuren.',
-        mapsUrl: mapsUrl('Onomichi Ramen Ichibankan'),
-      },
-      {
-        name: '🍦 Karasawa',
-        type: 'IJs',
-        tip: 'Ouderwetse ijssalon aan het water. Neem de ijs-monaka: vanille-ijs in een krokante wafel.',
-        mapsUrl: mapsUrl('Karasawa ice cream Onomichi'),
-      },
-      {
-        name: '🥐 Onomichi U2',
-        type: 'Restaurant & bakkerij',
-        tip: 'Grill, café en bakkerij in het oude pakhuis. Ook goed voor ontbijt voor de fietsdag.',
-        mapsUrl: mapsUrl('Onomichi U2'),
-      },
-    ],
-  },
-  {
-    date: '2 mei',
-    title: '🚴 Shimanami Kaido per e-bike',
-    subtitle: 'Over de eerste eilanden naar Setoda → ferry terug',
-    region: 'onomichi',
-    slots: [
       {
         time: 'Ochtend',
         title: '🚲 E-bikes ophalen in Onomichi',
         tags: ['cycling'],
-        note: 'Bij de haven of bij Onomichi U2. Vroeg starten: in Golden Week zijn de fietsen snel weg.',
+        note: 'Bij de haven of bij Onomichi U2. In Golden Week zijn de fietsen snel weg.',
         tip: '⚡ Vooraf reserveren! Mogen e-bikes in Setoda ingeleverd worden of moeten ze mee terug op de ferry? Nog checken.',
         bookUrl: 'https://shimanami-cycle.or.jp/',
         mapsQuery: 'Onomichi Port rental cycle terminal',
@@ -693,7 +543,7 @@ export const days: Day[] = [
         note: 'De route begint met een paar minuten varen — de eerste brug is niet geschikt voor fietsers. Daarna de blauwe lijn op de weg volgen.',
       },
       {
-        time: 'Ochtend',
+        time: 'Middag',
         title: '🌉 Innoshima Bridge → Innoshima',
         tags: ['cycling'],
         note: 'Fietspad onder het wegdek van de brug door. Rustige kustweg, citrusboomgaarden en uitzicht over de Seto Binnenzee.',
@@ -703,15 +553,8 @@ export const days: Day[] = [
         time: 'Middag',
         title: '🍋 Ikuchi Bridge → Setoda (Ikuchijima)',
         tags: ['must-see'],
-        note: 'Het citroeneiland van Japan. Lunch en gelato in het Shiomachi-winkelstraatje. In totaal zo\'n 30 km fietsen vanaf Onomichi.',
+        note: 'Het citroeneiland van Japan. Late lunch en gelato in het Shiomachi-winkelstraatje. In totaal zo\'n 30 km fietsen vanaf Onomichi.',
         mapsQuery: 'Setoda Ikuchijima',
-      },
-      {
-        time: 'Middag',
-        title: '🏛️ Kosan-ji + Hill of Hope',
-        tags: ['culture'],
-        note: 'Bonte tempel met daarboven een witmarmeren heuveltuin met zeezicht. Entree en openingstijden nog checken.',
-        mapsQuery: 'Kosanji Temple Setoda',
       },
       {
         time: 'Middag',
@@ -722,9 +565,9 @@ export const days: Day[] = [
       },
       {
         time: 'Avond',
-        title: 'Diner in Onomichi',
+        title: '🍜 Onomichi ramen',
         tags: ['food'],
-        note: 'Verdiend na een dag fietsen. Okonomiyaki in Onomichi-stijl of nog een kom ramen.',
+        note: 'Sojabouillon met vis, platte noedels en stukjes varkensvet. Verdiend na een dag fietsen.',
       },
     ],
     restaurants: [
@@ -748,24 +591,36 @@ export const days: Day[] = [
       },
     ],
   },
-
-  // ═══════════════════════════════════════
-  // TOKYO (3–6 mei)
-  // ═══════════════════════════════════════
   {
-    date: '3 mei',
-    title: '🚄 Onomichi → Tokyo',
-    subtitle: 'Shinkansen via Fukuyama → avond Tokyo',
-    region: 'tokyo',
+    date: '2 mei',
+    title: '⛩️ Onomichi → Tokyo',
+    subtitle: 'Senko-ji → steegjes → Shinkansen via Fukuyama',
+    region: 'onomichi',
     slots: [
       {
         time: 'Ochtend',
-        title: '☕ Laatste ochtend Onomichi',
-        tags: ['food'],
-        note: 'Rustig ontbijt aan de kade en nog een keer door de overdekte winkelstraat.',
+        title: '🚡 Senko-ji + ropeway',
+        tags: ['must-see'],
+        note: 'Met de kabelbaan de heuvel op: uitzicht over de Seto Binnenzee en de eilanden. De rode tempel hangt tegen de rots.',
+        tip: '⚡ Ropeway-tijden en prijs nog checken. Lopend naar beneden is het leukst.',
+        mapsQuery: 'Senkoji Temple Onomichi',
       },
       {
         time: 'Ochtend',
+        title: '🐈 Tempelwandeling + Kattensteegje',
+        tags: ['hike'],
+        note: 'Te voet omlaag over smalle trappen en door steegjes langs oude tempels. In Neko no Hosomichi zitten overal katten — echte en geschilderde.',
+        mapsQuery: 'Neko no Hosomichi Onomichi',
+      },
+      {
+        time: 'Middag',
+        title: '🥐 Lunch aan de kade — Onomichi U2',
+        tags: ['food'],
+        note: 'Oud pakhuis aan het water met restaurant, bakkerij en fietshotel.',
+        mapsQuery: 'Onomichi U2',
+      },
+      {
+        time: 'Middag',
         title: '🚆 Trein Onomichi → Fukuyama',
         tags: ['transit'],
         note: 'Korte rit over de Sanyo-lijn naar het Shinkansen-station. Tijden nog checken.',
@@ -784,7 +639,86 @@ export const days: Day[] = [
         note: 'Rustige avond in de buurt van het hotel.',
       },
     ],
-    restaurants: [],
+    restaurants: [
+      {
+        name: '🍜 Onomichi Ramen Ichibankan',
+        type: 'Onomichi ramen',
+        tip: 'Bekendste ramenzaak aan de kade. Wachtrij in Golden Week — kom buiten de piekuren.',
+        mapsUrl: mapsUrl('Onomichi Ramen Ichibankan'),
+      },
+      {
+        name: '🍦 Karasawa',
+        type: 'IJs',
+        tip: 'Ouderwetse ijssalon aan het water. Neem de ijs-monaka: vanille-ijs in een krokante wafel.',
+        mapsUrl: mapsUrl('Karasawa ice cream Onomichi'),
+      },
+      {
+        name: '🥐 Onomichi U2',
+        type: 'Restaurant & bakkerij',
+        tip: 'Grill, café en bakkerij in het oude pakhuis. Ook goed voor ontbijt voor de fietsdag.',
+        mapsUrl: mapsUrl('Onomichi U2'),
+      },
+    ],
+  },
+
+  // ═══════════════════════════════════════
+  // TOKYO (2–6 mei)
+  // ═══════════════════════════════════════
+  {
+    date: '3 mei',
+    title: '🚴 Asakusa + Fietstour + Yanaka',
+    subtitle: 'Senso-ji ochtend → bike tour backstreets → oud-Tokyo',
+    region: 'tokyo',
+    slots: [
+      {
+        time: '07:30',
+        title: '⛩️ Senso-ji Temple — vroeg!',
+        tags: ['must-see'],
+        note: 'Tokyo\'s oudste tempel. Kaminarimon Gate, Nakamise shopping. Omikuji lot trekken. Huurkimono mogelijk.',
+        mapsQuery: 'Senso-ji Temple Asakusa Tokyo',
+      },
+      {
+        time: '09:30',
+        title: '🚴 Guided bike tour — Asakusa backstreets',
+        tags: ['cycling'],
+        note: 'MagicalTrip of byFood. ~5u, 15km. Ryogoku Sumo district, Fukagawa Edo buurt, lokale gids.',
+        tip: '⚡ Minimumleeftijd 15 jaar. Boek via magical-trip.com of byfood.com. ~¥7.000 p.p.',
+        bookUrl: 'https://www.magical-trip.com/',
+      },
+      {
+        time: '~15:00',
+        title: '🏘️ Yanaka + Nezu — oud-Tokyo',
+        tags: ['culture'],
+        note: 'Edo-periode straatjes, houten huizen, 70+ tempels. Yanaka Ginza shopping street.',
+        mapsQuery: 'Yanaka Tokyo',
+      },
+      {
+        time: 'Avond',
+        title: 'Diner in Yanaka',
+        tags: ['food'],
+        note: 'Kleine lokale izakaya\'s. Rustiger en goedkoper dan toeristische gebieden.',
+      },
+    ],
+    restaurants: [
+      {
+        name: '🍜 Nakamise Street food walk',
+        type: 'Street food',
+        tip: 'Eet tijdens het lopen: taikyaki (visvormige wafels), ningyo-yaki, dango. Budget: ¥500–1500.',
+        mapsUrl: mapsUrl('Nakamise Street Asakusa Tokyo'),
+      },
+      {
+        name: '🍶 Yanaka Beer Hall',
+        type: 'Izakaya',
+        tip: 'Vintage izakaya in oud-Tokyo. Lokaal bier, yakitori, retro sfeer in het hart van Yanaka.',
+        mapsUrl: mapsUrl('Yanaka Beer Hall Tokyo'),
+      },
+      {
+        name: '🍱 Kappabashi Dori eetplek',
+        type: 'Bento',
+        tip: 'Koop een bento bij een lokale keukenwinkel. Eetbaar Japans design.',
+        mapsUrl: mapsUrl('Kappabashi Street Asakusa Tokyo'),
+      },
+    ],
   },
   {
     date: '4 mei',
@@ -1076,6 +1010,7 @@ export const days: Day[] = [
         title: '🌃 Laatste avond Tokyo',
         tags: ['food'],
         note: 'Afscheidsdiner, laatste souvenirs en koffers pakken. Morgen de vlucht naar huis.',
+        tip: '⚡ De vlucht vertrekt morgen om 11:20 vanaf Narita. Kies een hotel met een snelle verbinding: Ueno/Nippori (Skyliner) of Tokyo Station (Narita Express).',
       },
     ],
     restaurants: [
@@ -1105,65 +1040,81 @@ export const days: Day[] = [
   // ═══════════════════════════════════════
   {
     date: '10 mei',
-    title: '🎌 Vrije dag + terugreis',
-    subtitle: 'Eigen keuze → vertrek',
+    title: '✈️ Terugreis',
+    subtitle: 'Narita → Frankfurt → Amsterdam',
     region: 'tokyo',
     slots: [
       {
-        time: 'Ochtend',
-        title: '🐟 Opties: Tsukiji vroeg ontbijt',
-        tags: ['food'],
-        note: 'Vers vis-ontbijt. Of: Kagurazaka (Frans-Japans, geisha steegjes), sumo kijken Ryogoku, meer Akihabara.',
-      },
-      {
-        time: 'Middag',
-        title: '🍱 Laatste lunch Tokyo',
-        tags: ['food'],
-        note: 'Ramen, conveyor belt sushi, of depachika warenhuis foodcourt.',
-      },
-      {
-        time: 'Vlucht',
-        title: '✈️ Terugreis Japan',
+        time: 'Vroeg',
+        title: '🚆 Naar Narita Terminal 1',
         tags: ['transit'],
-        note: 'Narita of Haneda Airport — vlucht nog te boeken. Sayonara Japan! 🇯🇵',
+        note: 'Zorg dat je rond 08:30 op het vliegveld bent. Treintijden nog checken.',
+      },
+      {
+        time: '11:20',
+        title: '✈️ LH711 Tokyo Narita → Frankfurt',
+        tags: ['transit'],
+        note: 'Lufthansa, vertrek Narita Terminal 1 om 11:20, aankomst Frankfurt 18:40 (Terminal 1). Overstap 2u20.',
+      },
+      {
+        time: '21:00',
+        title: '✈️ LH1002 Frankfurt → Amsterdam',
+        tags: ['transit'],
+        note: 'Vertrek 21:00, aankomst Schiphol 22:10. Sayonara Japan! 🇯🇵',
       },
     ],
-    restaurants: [
-      {
-        name: '🐟 Tsukiji Outer Market',
-        type: 'Sushi / seafood',
-        tip: 'Vroeg voor verse sushi ontbijt. Kom voor 09:00. Kaisen-don of uni direct uit de hand.',
-        mapsUrl: mapsUrl('Tsukiji Outer Market Tokyo'),
-      },
-      {
-        name: '🏬 Depachika — Tokyo Station',
-        type: 'Warenhuis foodcourt',
-        tip: 'Ondergronds foodcourt van een warenhuis. Beste bento\'s, wagashi en delicatessen van Japan.',
-        mapsUrl: mapsUrl('Tokyo Station Depachika'),
-      },
-      {
-        name: '🍜 Ichiran Ramen',
-        type: 'Ramen',
-        tip: 'Solo ramen in eigen houten hokje. Unieke Japanse eetervaring, familiepakket mogelijk.',
-        mapsUrl: mapsUrl('Ichiran Ramen Akihabara Tokyo'),
-      },
-    ],
+    restaurants: [],
   },
 ]
 
 export const todoItems: TodoItem[] = [
   { text: '🪪 Internationaal rijbewijs — ANWB', urgent: true },
-  { text: '✈️ Vluchten Amsterdam ⇄ Tokyo (21 apr / 10 mei) — nog te boeken', urgent: true },
-  { text: '🏨 Overnachting Onomichi (1–3 mei) — Golden Week weekend, vroeg boeken!', urgent: true },
+  {
+    text: '🏨 Overnachting Tokyo (24–25 apr, 1 nacht)',
+    url: 'https://www.booking.com/searchresults.html?ss=Tokyo&checkin=2027-04-24&checkout=2027-04-25&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Takayama (25–28 apr, 3 nachten) — vorig jaar: Tokyu Stay Musubinoyu',
+    url: 'https://www.booking.com/searchresults.html?ss=Tokyu+Stay+Hida+Takayama+Musubinoyu&checkin=2027-04-25&checkout=2027-04-28&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Kanazawa (28–29 apr, 1 nacht)',
+    url: 'https://www.booking.com/searchresults.html?ss=Kanazawa&checkin=2027-04-28&checkout=2027-04-29&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Hiroshima (29 apr – 1 mei, 2 nachten) — Golden Week',
+    urgent: true,
+    url: 'https://www.booking.com/searchresults.html?ss=Hiroshima&checkin=2027-04-29&checkout=2027-05-01&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Onomichi (1–2 mei, 1 nacht) — Golden Week weekend, vroeg boeken!',
+    urgent: true,
+    url: 'https://www.booking.com/searchresults.html?ss=Onomichi&checkin=2027-05-01&checkout=2027-05-02&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Tokyo (2–6 mei, 4 nachten) — Golden Week',
+    urgent: true,
+    url: 'https://www.booking.com/searchresults.html?ss=Tokyo&checkin=2027-05-02&checkout=2027-05-06&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Shimoda (6–9 mei, 3 nachten)',
+    url: 'https://www.booking.com/searchresults.html?ss=Shimoda%2C+Shizuoka&checkin=2027-05-06&checkout=2027-05-09&group_adults=4&no_rooms=1',
+  },
+  {
+    text: '🏨 Overnachting Tokyo (9–10 mei, 1 nacht) — handig voor Narita',
+    url: 'https://www.booking.com/searchresults.html?ss=Ueno%2C+Tokyo&checkin=2027-05-09&checkout=2027-05-10&group_adults=4&no_rooms=1',
+  },
   { text: '🚄 Trein Kanazawa → Hiroshima (29 apr) — stoelen reserveren, Golden Week!', urgent: true },
-  { text: '🚄 Trein Onomichi/Fukuyama → Tokyo (3 mei) — stoelen reserveren, Golden Week!', urgent: true },
+  { text: '🚄 Trein Onomichi/Fukuyama → Tokyo (2 mei) — stoelen reserveren, Golden Week!', urgent: true },
   { text: '🚌 Bus Takayama → Shirakawa-go → Kanazawa (28 apr) — reserveren verplicht' },
   { text: '🚗 Huurauto: ophalen Matsumoto (25 apr), inleveren Takayama (28 apr)' },
-  { text: '🚲 E-bikes Shimanami Kaido huren (2 mei)' },
+  { text: '🚲 E-bikes Shimanami Kaido huren (1 mei)' },
   { text: '🏄 Surfles Shimoda boeken (7 mei) — Engelstalige surfschool' },
+  { text: '🚆 Trein Tokyo → Matsumoto (25 apr) — Azusa, stoelen reserveren' },
   { text: '🚆 Trein Tokyo → Shimoda (6 mei) en terug (9 mei)' },
+  { text: '💺 Stoelen kiezen voor de vluchten (23 apr / 10 mei)' },
   { text: '🚡 Shinhotaka dagkaart (JTB Takayama)' },
-  { text: '🚴 Tokyo bike tour boeken (23 apr) — magical-trip.com' },
+  { text: '🚴 Tokyo bike tour boeken (3 mei) — magical-trip.com' },
   { text: '🎫 Miyajima ropeway tickets' },
   { text: '💳 JR Pass vs losse tickets vergelijken' },
 ]

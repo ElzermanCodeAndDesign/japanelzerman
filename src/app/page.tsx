@@ -212,6 +212,16 @@ function TodoSection() {
               } ${item.urgent ? 'font-semibold' : ''}`}
             >
               {item.text}
+              {item.url && (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-1.5 text-[11px] font-normal text-gray-400 hover:text-gray-600"
+                >
+                  ↗ Boeken
+                </a>
+              )}
               {item.urgent && (
                 <span className="ml-1.5 text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full font-medium">
                   URGENT
@@ -249,7 +259,7 @@ export default function Home() {
       {/* Header */}
       <header className="pt-8 pb-6 text-center">
         <h1 className="text-2xl font-bold text-gray-900">🇯🇵 Japan 2027</h1>
-        <p className="text-sm text-gray-500 mt-1">21 april – 10 mei 2027 · Familie reis</p>
+        <p className="text-sm text-gray-500 mt-1">23 april – 10 mei 2027 · Familie reis</p>
         <div className="flex flex-wrap justify-center gap-2 mt-4">
           {regions.map((r) => {
             const config = regionConfig[r]
