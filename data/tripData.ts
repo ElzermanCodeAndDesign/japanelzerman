@@ -1119,6 +1119,176 @@ export const todoItems: TodoItem[] = [
   { text: '💳 JR Pass vs losse tickets vergelijken' },
 ]
 
+export interface StayOption {
+  name: string
+  note: string
+  url: string
+  lastYear?: boolean
+}
+
+export interface Stay {
+  place: string
+  when: string
+  note: string
+  options: StayOption[]
+}
+
+// Accommodation options per stay. Nothing here is booked yet.
+export const stays: Stay[] = [
+  {
+    place: '🏙️ Tokyo — aankomst',
+    when: '24–25 apr · 1 nacht',
+    note: 'Buurt: Ueno/Okachimachi. Rustig landen, dicht bij Akihabara.',
+    options: [
+      {
+        name: 'MIMARU Tokyo Ueno Okachimachi',
+        note: 'Appartementhotel: kamers van ~40 m² voor vier personen met keuken. 13 min lopen naar Akihabara.',
+        url: 'https://www.booking.com/searchresults.html?ss=MIMARU+Tokyo+Ueno+Okachimachi',
+      },
+      {
+        name: 'MIMARU Tokyo Ueno East',
+        note: 'Zelfde keten: Family Apartment van ~39 m² met vier bedden en een kleine keuken.',
+        url: 'https://www.booking.com/hotel/jp/mimaru-tokyo-ueno-east.html',
+      },
+      {
+        name: 'Akihabara K',
+        note: 'Het appartement van vorig jaar. Let op: annuleren kostte toen geld.',
+        url: 'https://www.booking.com/searchresults.html?ss=Akihabara+K+Tokyo',
+        lastYear: true,
+      },
+    ],
+  },
+  {
+    place: '🏔️ Takayama',
+    when: '25–28 apr · 3 nachten',
+    note: 'Naast het station, met onsen in huis.',
+    options: [
+      {
+        name: 'Tokyu Stay Hida Takayama Musubinoyu',
+        note: 'Family Twin voor vier personen, onsen-bad in het hotel, sommige kamers met wasmachine. Parkeren voor de huurauto navragen.',
+        url: 'https://www.booking.com/searchresults.html?ss=Tokyu+Stay+Hida+Takayama+Musubinoyu',
+        lastYear: true,
+      },
+    ],
+  },
+  {
+    place: '🏮 Kanazawa',
+    when: '28–29 apr · 1 nacht · nog in twijfel',
+    note: 'Alleen als Kanazawa in de route blijft.',
+    options: [
+      {
+        name: 'Hyatt House Kanazawa',
+        note: 'Op loopafstand van het station, waar de bus aankomt en de trein vertrekt. Gericht op gezinnen.',
+        url: 'https://www.booking.com/hotel/jp/hyatt-house-kanazawa.html',
+      },
+      {
+        name: 'Hotel Intergate Kanazawa',
+        note: 'Dichter bij de Omicho-markt, met lounge.',
+        url: 'https://www.booking.com/searchresults.html?ss=Hotel+Intergate+Kanazawa',
+      },
+    ],
+  },
+  {
+    place: '🕊️ Hiroshima',
+    when: '29 apr – 1 mei · 2 nachten · Golden Week',
+    note: 'Bij het Peace Park, alles op loopafstand.',
+    options: [
+      {
+        name: 'Cocostay The Peace Memorial Park',
+        note: 'Appartement met uitzicht op het Peace Park. Vorig jaar gratis geannuleerd.',
+        url: 'https://www.booking.com/searchresults.html?ss=Cocostay+The+Peace+Memorial+Park+Hiroshima',
+        lastYear: true,
+      },
+      {
+        name: 'Hotel Intergate Hiroshima',
+        note: 'Loopafstand van Peace Park en kasteel. Maximaal driepersoonskamers, dus twee kamers nodig.',
+        url: 'https://www.booking.com/hotel/jp/intergate-hiroshima-hiroshima.html',
+      },
+    ],
+  },
+  {
+    place: '🚴 Onomichi',
+    when: '1–2 mei · 1 nacht · Golden Week, als eerste boeken',
+    note: 'Bij de haven, waar de fietsroute begint.',
+    options: [
+      {
+        name: 'Green Hill Hotel Onomichi',
+        note: 'Vlak bij station en haven, gericht op Shimanami-fietsers. Kamerindeling voor vier navragen.',
+        url: 'https://www.booking.com/searchresults.html?ss=Green+Hill+Hotel+Onomichi',
+      },
+      {
+        name: 'Hotel Cycle (Onomichi U2)',
+        note: 'Fietshotel in het oude pakhuis, fiets mee de kamer in. Vooral tweepersoonskamers, dus twee kamers.',
+        url: 'https://www.booking.com/searchresults.html?ss=Hotel+Cycle+Onomichi+U2',
+      },
+    ],
+  },
+  {
+    place: '🏙️ Tokyo — midden',
+    when: '2–6 mei · 4 nachten · Golden Week',
+    note: 'Ueno/Akihabara voor de Asakusa-dag, of Shibuya/Shinjuku: Shimokitazawa, Harajuku en Kichijoji liggen aan de westkant.',
+    options: [
+      {
+        name: 'MIMARU Tokyo Ueno North',
+        note: 'Appartementen voor 4–6 personen met keuken, eettafel en aparte badkamer.',
+        url: 'https://www.booking.com/hotel/jp/mimaru-tokyo-ueno-north.html',
+      },
+      {
+        name: 'MIMARU Tokyo Ueno Okachimachi',
+        note: 'Kamers van ~40 m² voor vier personen met keuken.',
+        url: 'https://www.booking.com/searchresults.html?ss=MIMARU+Tokyo+Ueno+Okachimachi',
+      },
+      {
+        name: 'Akihabara K',
+        note: 'Het appartement van vorig jaar. Let op: annuleren kostte toen geld.',
+        url: 'https://www.booking.com/searchresults.html?ss=Akihabara+K+Tokyo',
+        lastYear: true,
+      },
+    ],
+  },
+  {
+    place: '🏖️ Shimoda',
+    when: '6–9 mei · 3 nachten',
+    note: 'Direct aan het strand van Shirahama, zonder auto.',
+    options: [
+      {
+        name: 'Hotel Izukyu',
+        note: 'Recht voor Shirahama Ohama Beach. Onsen binnen en buiten, voordelig.',
+        url: 'https://www.booking.com/searchresults.html?ss=Hotel+Izukyu+Shimoda',
+      },
+      {
+        name: 'Shimoda Prince Hotel',
+        note: 'Aan het strand, zeezicht vanuit elke kamer, onsen en gezinskamers. Gratis shuttle vanaf het station.',
+        url: 'https://www.booking.com/hotel/jp/shimoda-prince.html',
+      },
+    ],
+  },
+  {
+    place: '🏙️ Tokyo — laatste nacht',
+    when: '9–10 mei · 1 nacht',
+    note: 'Ueno of Nippori, voor de snelle trein naar Narita. De vlucht vertrekt om 11:20.',
+    options: [
+      {
+        name: 'MIMARU Tokyo Ueno East',
+        note: 'Family Apartment voor vier personen, dicht bij Ueno Station.',
+        url: 'https://www.booking.com/hotel/jp/mimaru-tokyo-ueno-east.html',
+      },
+      {
+        name: 'Hotels rond Ueno',
+        note: 'Zoek op Booking.com rond Ueno Station.',
+        url: 'https://www.booking.com/searchresults.html?ss=Ueno+Station+Tokyo',
+      },
+    ],
+  },
+]
+
+export const stayTips: string[] = [
+  'Boek alles met gratis annuleren — de route is nog niet definitief.',
+  'Boek eerst de Golden Week-nachten: Onomichi, Hiroshima en Tokyo t/m 6 mei.',
+  'Vraag bij elke boeking de bedindeling voor vier personen na.',
+  'Prijzen en beschikbaarheid zijn nog niet gecheckt.',
+]
+
 export const regionConfig = {
   tokyo: { label: '🏙️ Tokyo', bg: 'bg-blue-50', text: 'text-blue-900' },
   alps: { label: '🏔️ Matsumoto/Takayama', bg: 'bg-green-50', text: 'text-green-900' },

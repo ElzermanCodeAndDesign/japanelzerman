@@ -4,6 +4,8 @@ import { useState, useRef } from 'react'
 import {
   days,
   todoItems,
+  stays,
+  stayTips,
   regionConfig,
   tagConfig,
   type Day,
@@ -235,6 +237,59 @@ function TodoSection() {
   )
 }
 
+function StaySection() {
+  return (
+    <div className="border border-gray-200 rounded-xl bg-white p-4">
+      <h3 className="text-base font-semibold text-gray-900">🏨 Overnachtingen — opties</h3>
+      <p className="text-xs text-gray-500 mt-1">
+        Nog niets geboekt. Kijk mee en geef je voorkeur door.
+      </p>
+      <div className="mt-2 border-l-2 border-amber-400 bg-amber-50 rounded-r-lg px-3 py-2">
+        <ul className="text-xs text-amber-800 leading-relaxed list-disc pl-4">
+          {stayTips.map((tip, i) => (
+            <li key={i}>{tip}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="divide-y divide-gray-100 mt-3">
+        {stays.map((stay, i) => (
+          <div key={i} className="py-3 last:pb-0">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-sm font-semibold text-gray-900">{stay.place}</span>
+              <span className="text-xs text-gray-400 font-medium">{stay.when}</span>
+            </div>
+            <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{stay.note}</p>
+            <div className="space-y-2 mt-2">
+              {stay.options.map((option, j) => (
+                <a
+                  key={j}
+                  href={option.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block border border-gray-100 rounded-lg p-3 bg-gray-50/50 active:bg-gray-100 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-sm font-semibold text-gray-900">{option.name}</span>
+                      {option.lastYear && (
+                        <span className="ml-1.5 text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-full font-medium">
+                          vorig jaar
+                        </span>
+                      )}
+                      <p className="text-xs text-gray-600 mt-1 leading-relaxed">{option.note}</p>
+                    </div>
+                    <span className="text-[11px] text-gray-400 flex-shrink-0 mt-0.5">↗ Bekijk</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // Order of first visit; the header buttons scroll to a region's first stay.
 const regions = ['tokyo', 'alps', 'kanazawa', 'hiroshima', 'onomichi', 'shimoda'] as const
 
@@ -299,6 +354,11 @@ export default function Home() {
       {/* Checklist */}
       <div className="mt-8">
         <TodoSection />
+      </div>
+
+      {/* Accommodation options */}
+      <div className="mt-8">
+        <StaySection />
       </div>
 
       {/* Footer */}
