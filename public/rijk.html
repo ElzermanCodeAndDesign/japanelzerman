@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan 2027 — Familie Reis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #faf7f2; --surface: #ffffff; --soft: #f3ede2;
+      --ink: #1e1c1a; --muted: #6b645c; --red: #c83e37;
+      --blue: #23395d; --border: #e6dfd3; --rad: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink);
+      background-image: radial-gradient(#e5ddd0 1px, transparent 1px); background-size: 22px 22px;
+    }
+    h1, h2, h3 { font-family: 'Noto Serif JP', serif; }
+    header {
+      background: linear-gradient(135deg, #1b2838 0%, #2c3e50 60%, #8e2824 100%);
+      color: #fff; padding: 2.2rem 1.5rem; position: relative; overflow: hidden;
+    }
+    header::after {
+      content: "日本 2027"; position: absolute; right: 1.5rem; top: 0.5rem;
+      font-family: 'Noto Serif JP', serif; font-size: 4.5rem; opacity: 0.08; font-weight: 700;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .pill { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 400; }
+    .nav-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.7rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .tab { border: none; background: transparent; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; font-family: inherit; }
+    .tab.active { background: var(--red); color: #fff; }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
+    .sec { display: none; }
+    .sec.active { display: block; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .fbtn { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: inherit; color: var(--ink); }
+    .fbtn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    #map { height: 440px; border-radius: var(--rad); border: 1px solid var(--border); z-index: 1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rad); padding: 1.1rem; margin-bottom: 0.8rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; line-height: 1.5; }
+    .stop { cursor: pointer; margin-bottom: 0; }
+    .day { border-left: 5px solid var(--red); }
+    .date { font-size: 0.8rem; font-weight: 700; color: var(--red); text-transform: uppercase; }
+    .todo { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
+    .todo.done { opacity: 0.5; text-decoration: line-through; }
+    .urg { background: #fde8e8; color: #b91c1c; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 6px; margin-left: auto; white-space: nowrap; }
+    .bar-bg { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-top: 0.5rem; }
+    .bar-fill { height: 100%; background: var(--red); width: 0%; transition: width 0.3s; }
+    .hlink { color: var(--red); font-weight: 600; text-decoration: none; font-size: 0.88rem; display: inline-block; margin-top: 0.6rem; }
+    .brow { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--soft); font-size: 0.9rem; }
+    .brow input { width: 95px; padding: 0.3rem; border: 1px solid var(--border); border-radius: 6px; text-align: right; font-family: inherit; }
+    .ai-fab { position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--red); color: #fff; border: none; border-radius: 999px; padding: 0.8rem 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(200,62,55,0.35); z-index: 900; font-family: inherit; }
+    .ai-box { position: fixed; bottom: 4.8rem; right: 1.2rem; width: min(370px, calc(100vw - 2.4rem)); height: 440px; max-height: calc(100vh - 6rem); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 14px 35px rgba(0,0,0,0.18); display: none; flex-direction: column; overflow: hidden; z-index: 900; }
+    .ai-box.open { display: flex; }
+    .ai-top { background: var(--blue); color: #fff; padding: 0.9rem 1rem; display: flex; justify-content: space-between; font-weight: 700; }
+    .ai-msgs { flex: 1; padding: 0.9rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; background: var(--bg); font-size: 0.88rem; }
+    .msg { padding: 0.65rem 0.85rem; border-radius: 12px; max-width: 85%; line-height: 1.45; white-space: pre-line; }
+    .bot { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+    .usr { background: var(--red); color: #fff; align-self: flex-end; }
+    .ai-in { display: flex; padding: 0.5rem; border-top: 1px solid var(--border); gap: 0.4rem; }
+    .ai-in input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.8rem; font-family: inherit; }
+    .ai-in button { background: var(--red); color: #fff; border: none; border-radius: 999px; padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      main { padding: 1rem 1rem 5rem; }
+      #map { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="pill">23 april – 10 mei 2027 · Familie Reis (4 pers.)</span>
+      <h1>🇯🇵 Japan 2027 — Reis van Ruben & Familie</h1>
+      <p>Van Tokyo en de Japanse Alpen tot fietsen over de Shimanami Kaido en surfen in Shimoda.</p>
+    </div>
+  </header>
+  <nav>
+    <div class="nav-bar">
+      <button class="tab active" onclick="openTab('s-map', this)">🌍 Wereld & Route</button>
+      <button class="tab" onclick="openTab('s-days', this)">📅 Dag-tot-Dag (18 dgn)</button>
+      <button class="tab" onclick="openTab('s-todo', this)">📋 Checklist (22)</button>
+      <button class="tab" onclick="openTab('s-stay', this)">🏨 Overnachtingen</button>
+      <button class="tab" onclick="openTab('s-extra', this)">💴 Budget & Paklijst</button>
+    </div>
+  </nav>
+  <main>
+    <section id="s-map" class="sec active">
+      <div class="row">
+        <button class="fbtn active" onclick="zoomRoute('jp', this)">🗾 Japan Route</button>
+        <button class="fbtn" onclick="zoomRoute('world', this)">🌍 Wereldreis (Schiphol → Tokyo)</button>
+      </div>
+      <div id="map"></div>
+      <div class="grid" id="stopCards"></div>
+    </section>
+    <section id="s-days" class="sec">
+      <div class="row" id="dayFilters"></div>
+      <div id="dayList"></div>
+    </section>
+    <section id="s-todo" class="sec">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-weight:700"><span>Voortgang</span><span id="progTxt">0 / 22</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="progBar"></div></div>
+      </div>
+      <div class="row">
+        <button class="fbtn active" onclick="filterTodo('all', this)">Alles (22)</button>
+        <button class="fbtn" onclick="filterTodo('urg', this)">🔥 Urgent & Golden Week</button>
+      </div>
+      <div id="todoList"></div>
+    </section>
+    <section id="s-stay" class="sec"><div id="stayList"></div></section>
+    <section id="s-extra" class="sec">
+      <div class="grid">
+        <div class="card">
+          <h3>💴 Budget Schatting</h3>
+          <div id="budgetList"></div>
+          <div style="margin-top:0.8rem;font-weight:700;display:flex;justify-content:space-between"><span>Totaal</span><span id="budgetTot">€ 0</span></div>
+        </div>
+        <div class="card"><h3>🎒 Paklijst</h3><div id="packList"></div></div>
+      </div>
+    </section>
+  </main>
+  <button class="ai-fab" onclick="document.getElementById('aiBox').classList.toggle('open')">✨ Reis-AI</button>
+  <div class="ai-box" id="aiBox">
+    <div class="ai-top"><span>🤖 Japan 2027 Assistent</span><span style="cursor:pointer" onclick="document.getElementById('aiBox').classList.remove('open')">✕</span></div>
+    <div class="ai-msgs" id="aiMsgs"><div class="msg bot">Konnichiwa! Vraag me alles over jullie planning, Golden Week, treinen, huurauto of hotels.</div></div>
+    <div class="ai-in"><input id="aiIn" placeholder="Stel je vraag..." onkeydown="if(event.key==='Enter')sendAI()"><button onclick="sendAI()">Stuur</button></div>
+  </div>
+
+  <script>
+    const stops = [
+      { name: "Amsterdam", coords: [52.31, 4.76], jp: false, info: "Vertrek & aankomst" },
+      { name: "Tokyo", coords: [35.68, 139.76], jp: true, info: "Start, stadswijken & terugreis" },
+      { name: "Takayama", coords: [36.14, 137.25], jp: true, info: "Alpen, kasteelroute & kabelbaan" },
+      { name: "Kanazawa", coords: [36.56, 136.65], jp: true, info: "Bergdorp, markt & tuinen" },
+      { name: "Hiroshima", coords: [34.39, 132.45], jp: true, info: "Herdenkingspark & eiland" },
+      { name: "Onomichi", coords: [34.40, 133.20], jp: true, info: "E-bike fietstocht over bruggen" },
+      { name: "Shimoda", coords: [34.67, 138.94], jp: true, info: "Strand, surfles & warmwaterbron" }
+    ];
+
+    // Voeg hier in hetzelfde formaat al jullie losse reisdagen, taken en verblijven toe:
+    const days = [
+      { d: "23–24 apr", r: "Tokyo", t: "Vlucht & aankomst", desc: "Heenreis met tussenstop en rustige eerste avond in de stad." },
+      { d: "25–27 apr", r: "Alpen", t: "Kasteel, huurauto & bergen", desc: "Trein naar de bergregio, autorit naar Takayama en met de gondel omhoog." },
+      { d: "28–29 apr", r: "Kanazawa", t: "Traditioneel dorp & tuinen", desc: "Per bus langs rieten daken richting markt, tuinen en trein naar het zuiden." },
+      { d: "30 apr–2 mei", r: "Setouchi", t: "Hiroshima & eilandfietsen", desc: "Eilandwandeling en fietstocht over de bruggen richting de terugtrein." },
+      { d: "3–10 mei", r: "Kust & Stad", t: "Wijken, surfen & retourvlucht", desc: "Fietstour door Tokyo, drie dagen aan zee in Shimoda en terug naar huis." }
+    ];
+
+    const todos = [
+      { txt: "Internationaal rijbewijs aanvragen voor de huurauto", urg: true },
+      { txt: "Accommodaties tijdens de drukke meiperiode vastleggen", urg: true },
+      { txt: "Zitplaatsen reserveren voor de lange treinritten", urg: true },
+      { txt: "Bus naar het bergdorp en huurauto reserveren", urg: false },
+      { txt: "E-bikes, fietstour en surfles boeken", urg: false }
+    ];
+
+    const stays = [
+      { city: "Tokyo (3 verblijven)", info: "Ruime gezinskamers met keukentje nabij treinstations.", url: "https://booking.com" },
+      { city: "Alpen & Kanazawa", info: "Stadshotel met warmwaterbron; parkeren voor huurauto navragen.", url: "https://booking.com" },
+      { city: "Hiroshima, Onomichi & Shimoda", info: "Centraal bij bezienswaardigheden, fietsroute en direct aan het strand.", url: "https://booking.com" }
+    ];
+
+    const budget = [
+      { label: "Vluchten (4 pers.)", val: 4200 },
+      { label: "Overnachtingen", val: 3600 },
+      { label: "Treinen, bus & huurauto", val: 1450 },
+      { label: "Activiteiten & eten", val: 2200 }
+    ];
+
+    const pack = ["Paspoorten + internationaal rijbewijs", "Wandelschoenen & laagjeskleding", "Zwemkleding & zonnebrand", "Wereldstekker (type A)"];
+
+const map = L.map("map").setView([35.5, 136.5], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+const jpPts = stops.filter(s => s.jp).map(s => s.coords);
+const allPts = stops.map(s => s.coords);
+map.fitBounds(jpPts, { padding: [35, 35] });
+L.polyline(allPts, { color: "#23395d", weight: 2, dashArray: "6,6" }).addTo(map);
+L.polyline(jpPts, { color: "#c83e37", weight: 4 }).addTo(map);
+stops.forEach(s => L.circleMarker(s.coords, { radius: 7, color: "#fff", fillColor: s.jp ? "#c83e37" : "#23395d", fillOpacity: 1 }).addTo(map).bindPopup(`<b>${s.name}</b><br>${s.info}`));
+
+document.getElementById("stopCards").innerHTML = stops.filter(s => s.jp).map(s => `<div class="card" style="cursor:pointer" onclick="map.setView([${s.coords}],9)"><b>${s.name}</b><div style="font-size:.82rem;color:#6b645c">${s.info}</div></div>`).join("");
+
+function zoomRoute(mode, btn) {
+  document.querySelectorAll("#s-map .fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  map.fitBounds(mode === "jp" ? jpPts : allPts, { padding: [35, 35] });
+}
+
+function renderDays(reg = "Alles") {
+  const list = reg === "Alles" ? days : days.filter(x => x.r === reg);
+  document.getElementById("dayList").innerHTML = list.map(x => `<div class="card day"><div class="date">${x.d} · ${x.r}</div><h3>${x.t}</h3><p style="color:#6b645c;font-size:.9rem">${x.desc}</p></div>`).join("");
+}
+const regs = ["Alles", ...new Set(days.map(x => x.r))];
+document.getElementById("dayFilters").innerHTML = regs.map((r, i) => `<button class="fbtn ${i === 0 ? "active" : ""}" onclick="filterDays('${r}',this)">${r}</button>`).join("");
+function filterDays(r, btn) {
+  document.querySelectorAll("#dayFilters .fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderDays(r);
+}
+renderDays();
+
+let done = JSON.parse(localStorage.getItem("jp27_done") || "{}");
+let todoMode = "all";
+function renderTodos() {
+  const list = todos.map((t, i) => ({ ...t, i })).filter(t => todoMode === "all" || t.urg);
+  document.getElementById("todoList").innerHTML = list.map(t => `<label class="card todo ${done[t.i] ? "done" : ""}"><input type="checkbox" ${done[t.i] ? "checked" : ""} onchange="toggleTodo(${t.i})"><span>${t.txt}</span>${t.urg ? '<span class="urg">URGENT</span>' : ""}</label>`).join("");
+  const cnt = Object.values(done).filter(Boolean).length;
+  document.getElementById("progTxt").textContent = `${cnt} / ${todos.length}`;
+  document.getElementById("progBar").style.width = `${(cnt / todos.length) * 100}%`;
+}
+function toggleTodo(i) { done[i] = !done[i]; localStorage.setItem("jp27_done", JSON.stringify(done)); renderTodos(); }
+function filterTodo(m, btn) {
+  todoMode = m;
+  document.querySelectorAll("#s-todo .fbtn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTodos();
+}
+renderTodos();
+
+document.getElementById("stayList").innerHTML = stays.map(s => `<div class="card"><h3>${s.city}</h3><p style="color:#6b645c;margin-top:.3rem">${s.info}</p><a class="hlink" href="${s.url}" target="_blank" rel="noopener">Bekijk opties ↗</a></div>`).join("");
+
+function renderBudget() {
+  document.getElementById("budgetList").innerHTML = budget.map((b, i) => `<div class="brow"><span>${b.label}</span><input type="number" value="${b.val}" onchange="budget[${i}].val=+this.value;calcTot()"></div>`).join("");
+  calcTot();
+}
+function calcTot() { document.getElementById("budgetTot").textContent = "€ " + budget.reduce((a, b) => a + b.val, 0).toLocaleString("nl-NL"); }
+renderBudget();
+
+document.getElementById("packList").innerHTML = pack.map(p => `<label style="display:block;margin:.5rem 0"><input type="checkbox"> ${p}</label>`).join("");
+
+function openTab(id, btn) {
+  document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "s-map") setTimeout(() => map.invalidateSize(), 150);
+}
+
+function sendAI() {
+  const inp = document.getElementById("aiIn");
+  const q = inp.value.trim();
+  if (!q) return;
+  const box = document.getElementById("aiMsgs");
+  // The question goes in as text, so typed HTML is shown and not run.
+  const mine = document.createElement("div");
+  mine.className = "msg usr";
+  mine.textContent = q;
+  box.appendChild(mine);
+  inp.value = "";
+  let ans = "Jullie reizen van 23 april t/m 10 mei 2027 langs Tokyo, de Alpen, Kanazawa, Hiroshima, Onomichi en Shimoda.";
+  if (/druk|golden|boek/i.test(q)) ans = "Boek eerst de overnachtingen en lange treinritten voor eind april en begin mei vanwege de Japanse vakantiedrukte.";
+  if (/auto|rijbewijs/i.test(q)) ans = "Voor het traject in de Japanse Alpen heb je een internationaal rijbewijs nodig.";
+  box.insertAdjacentHTML("beforeend", `<div class="msg bot">${ans}</div>`);
+  box.scrollTop = box.scrollHeight;
+}
+  </script>
+</body>
+</html>
