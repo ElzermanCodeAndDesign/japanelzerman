@@ -1,11 +1,13 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import 'leaflet/dist/leaflet.css'
 import {
   days,
   todoItems,
   stays,
   stayTips,
+  routeStops,
   regionConfig,
   tagConfig,
   type Day,
@@ -290,6 +292,112 @@ function StaySection() {
   )
 }
 
+// Google's embed draws no route or markers without an API key, so the map
+// itself is Leaflet on OpenStreetMap; the links open Google Maps.
+const mapQueries = routeStops.map((stop) => encodeURIComponent(stop.query))
+const mapRouteUrl =
+  `https://www.google.com/maps/dir/?api=1&origin=${mapQueries[0]}` +
+  `&destination=${mapQueries[mapQueries.length - 1]}` +
+  `&waypoints=${mapQueries.slice(1, -1).join('%7C')}&travelmode=driving`
+
+function RouteMap() {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    let map: import('leaflet').Map | undefined
+    // Leaflet needs `window`, so it loads in the browser only.
+    import('leaflet').then(({ default: L }) => {
+      if (cancelled || !ref.current) return
+      const touch = window.matchMedia('(pointer: coarse)').matches
+      // On a phone, one finger must keep scrolling the page.
+      map = L.map(ref.current, { scrollWheelZoom: false, dragging: !touch })
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap',
+      }).addTo(map)
+      const points = routeStops.map((stop) => [stop.lat, stop.lng] as [number, number])
+      L.polyline(points, { color: '#2563eb', weight: 3, opacity: 0.7 }).addTo(map)
+      // One marker per place; a place visited twice shows both numbers.
+      const places = new Map<string, { stop: (typeof routeStops)[number]; numbers: number[] }>()
+      routeStops.forEach((stop, i) => {
+        const place = places.get(stop.query)
+        if (place) place.numbers.push(i + 1)
+        else places.set(stop.query, { stop, numbers: [i + 1] })
+      })
+      places.forEach(({ stop, numbers }) => {
+        const label = numbers.join('·')
+        const width = label.length > 2 ? 34 : 24
+        L.marker([stop.lat, stop.lng], {
+          title: stop.name,
+          icon: L.divIcon({
+            className: '',
+            iconSize: [width, 24],
+            html:
+              `<div style="width:${width}px;height:24px;border-radius:12px;background:#dc2626;` +
+              'color:#fff;font:600 12px/24px system-ui,sans-serif;text-align:center;' +
+              `border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);box-sizing:content-box;margin:-2px">${label}</div>`,
+          }),
+        })
+          .addTo(map!)
+          .bindPopup(stop.name)
+      })
+      map.fitBounds(L.latLngBounds(points), { padding: [24, 24] })
+    })
+    return () => {
+      cancelled = true
+      map?.remove()
+    }
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label="Kaart van Japan met de route"
+      className="w-full h-80 rounded-lg border border-gray-100 mt-3 z-0"
+    />
+  )
+}
+
+function MapSection() {
+  return (
+    <div className="border border-gray-200 rounded-xl bg-white p-4">
+      <h3 className="text-base font-semibold text-gray-900">🗺️ De route op de kaart</h3>
+      <p className="text-xs text-gray-500 mt-1">
+        De nummers zijn de plekken in reisvolgorde. Tik op een plek in de lijst voor Google Maps.
+      </p>
+      <RouteMap />
+      <a
+        href={mapRouteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-center text-sm font-medium text-blue-700 bg-blue-50 rounded-lg py-2 mt-3 active:bg-blue-100 transition-colors"
+      >
+        ↗ Open de route in Google Maps
+      </a>
+      <ol className="divide-y divide-gray-100 mt-3">
+        {routeStops.map((stop, i) => (
+          <li key={i}>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.query)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-baseline justify-between gap-2 py-2"
+            >
+              <span className="text-sm text-gray-900">
+                <span className="text-xs text-gray-400 font-medium mr-2">{i + 1}</span>
+                {stop.name}
+              </span>
+              <span className="text-xs text-gray-400 flex-shrink-0">{stop.when} ↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 // Order of first visit; the header buttons scroll to a region's first stay.
 const regions = ['tokyo', 'alps', 'kanazawa', 'hiroshima', 'onomichi', 'shimoda'] as const
 
@@ -330,6 +438,11 @@ export default function Home() {
           })}
         </div>
       </header>
+
+      {/* Route map */}
+      <div className="mb-6">
+        <MapSection />
+      </div>
 
       {/* Day cards grouped by region */}
       <div className="space-y-6">

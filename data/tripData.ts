@@ -1289,6 +1289,28 @@ export const stayTips: string[] = [
   'Prijzen en beschikbaarheid zijn nog niet gecheckt.',
 ]
 
+export interface RouteStop {
+  name: string
+  when: string
+  /** Search text for Google Maps. */
+  query: string
+  lat: number
+  lng: number
+}
+
+// The route in travel order, for the map. Tokyo comes back before Shimoda.
+export const routeStops: RouteStop[] = [
+  { name: 'Tokyo', when: '24–25 apr', query: 'Tokyo Station', lat: 35.6812, lng: 139.7671 },
+  { name: 'Matsumoto', when: '25 apr', query: 'Matsumoto, Nagano', lat: 36.238, lng: 137.972 },
+  { name: 'Takayama', when: '25–28 apr', query: 'Takayama, Gifu', lat: 36.1461, lng: 137.2522 },
+  { name: 'Shirakawa-go', when: '28 apr', query: 'Shirakawa-go', lat: 36.2578, lng: 136.9066 },
+  { name: 'Kanazawa', when: '28–29 apr', query: 'Kanazawa', lat: 36.5613, lng: 136.6562 },
+  { name: 'Hiroshima', when: '29 apr – 1 mei', query: 'Hiroshima', lat: 34.3853, lng: 132.4553 },
+  { name: 'Onomichi', when: '1–2 mei', query: 'Onomichi', lat: 34.409, lng: 133.205 },
+  { name: 'Tokyo', when: '2–6 mei', query: 'Tokyo Station', lat: 35.6812, lng: 139.7671 },
+  { name: 'Shimoda', when: '6–9 mei', query: 'Shimoda, Shizuoka', lat: 34.6795, lng: 138.9452 },
+]
+
 export const regionConfig = {
   tokyo: { label: '🏙️ Tokyo', bg: 'bg-blue-50', text: 'text-blue-900' },
   alps: { label: '🏔️ Matsumoto/Takayama', bg: 'bg-green-50', text: 'text-green-900' },
