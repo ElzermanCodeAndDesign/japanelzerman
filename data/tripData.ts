@@ -36,7 +36,7 @@ function mapsUrl(query: string): string {
 
 export const days: Day[] = [
   // ═══════════════════════════════════════
-  // TOKYO (24–25 apr)
+  // HEENREIS (23 apr)
   // ═══════════════════════════════════════
   {
     date: '23 apr',
@@ -60,69 +60,63 @@ export const days: Day[] = [
     ],
     restaurants: [],
   },
+  // ═══════════════════════════════════════
+  // MATSUMOTO / TAKAYAMA (24–28 apr)
+  // ═══════════════════════════════════════
   {
     date: '24 apr',
-    title: '🛬 Aankomst Tokyo + Akihabara avond',
-    subtitle: 'Landen 08:50 → rustige dag → neon',
-    region: 'tokyo',
+    title: '🛬 Aankomst → Matsumoto',
+    subtitle: 'Landen 08:50 → Shinjuku → Azusa → kasteelgracht',
+    region: 'alps',
     slots: [
       {
         time: '08:50',
         title: '🛬 Aankomst Narita Terminal 1',
         tags: ['transit'],
-        note: 'Douane en bagage, daarna met de trein de stad in. Koffers afgeven bij het hotel; inchecken kan meestal pas in de middag.',
+        note: 'Douane en bagage, daarna met de trein naar Shinjuku. Aankomst daar rond 12:00.',
+      },
+      {
+        time: 'Rond 13:00',
+        title: '🚆 Limited express Azusa → Matsumoto',
+        tags: ['transit'],
+        note: 'Rechtstreeks vanaf Shinjuku de bergen in, aankomst rond 15:40. Exacte tijd nog checken.',
+        tip: '⚡ Stoelen pas na de landing reserveren — de Azusa heeft alleen gereserveerde plaatsen.',
       },
       {
         time: 'Middag',
-        title: '😴 Rustig aan + check-in',
-        tags: ['food'],
-        note: 'Lunch in de buurt, een rondje lopen en proberen wakker te blijven tot de avond.',
+        title: '🏨 Inchecken Alpico Plaza Hotel',
+        tags: ['transit'],
+        note: '2 minuten lopen van station Matsumoto. Inchecken kan vanaf 15:00.',
+        mapsQuery: 'Alpico Plaza Hotel Matsumoto',
       },
       {
         time: 'Avond',
-        title: '🎮 Akihabara Electric Town',
-        tags: ['must-see'],
-        note: 'Neon-verlicht, anime, manga, elektronica, gachapon capsule machines, arcades, maid cafés.',
-        mapsQuery: 'Akihabara Tokyo',
+        title: '🏯 Rondje kasteelgracht + vroeg eten',
+        tags: ['food'],
+        note: 'Rustig rondje langs de gracht van Matsumoto Castle, vroeg eten en op tijd naar bed.',
+        mapsQuery: 'Matsumoto Castle',
       },
     ],
-    restaurants: [
-      {
-        name: '🥩 Tonkatsu Marugo',
-        type: 'Tonkatsu',
-        tip: 'Michelin Bib Gourmand. Beste tonkatsu van Tokyo, 5 min van Akihabara. Juicy en betaalbaar.',
-        mapsUrl: mapsUrl('Tonkatsu Marugo Akihabara Tokyo'),
-      },
-      {
-        name: '🍣 Magurobito (Yodobashi Akiba 8F)',
-        type: 'Sushi',
-        tip: 'Verse sushi hoog boven Akihabara. Conveyor belt maar topkwaliteit. Uitzicht over de stad.',
-        mapsUrl: mapsUrl('Magurobito Yodobashi Akiba Tokyo'),
-      },
-      {
-        name: '🍻 Nikuya Yokocho',
-        type: 'BBQ / Wagyu',
-        tip: 'All-you-can-eat BBQ met Wagyu/Kobe beef. 1 min van station. Ideaal na lange dag shoppen.',
-        mapsUrl: mapsUrl('Nikuya Yokocho Akihabara Tokyo'),
-      },
-    ],
+    restaurants: [],
   },
-
-  // ═══════════════════════════════════════
-  // MATSUMOTO / TAKAYAMA (25–28 apr)
-  // ═══════════════════════════════════════
   {
     date: '25 apr',
-    title: '🏯 Tokyo → Matsumoto → Takayama',
-    subtitle: 'Limited express → kasteel → huurauto → bergrit',
+    title: '🏯 Matsumoto → Takayama',
+    subtitle: 'Kasteel → huurauto → soba → bergrit',
     region: 'alps',
     slots: [
       {
-        time: 'Ochtend',
-        title: '🚆 Limited express Azusa → Matsumoto',
+        time: '08:30',
+        title: '🏯 Matsumoto Castle',
+        tags: ['must-see'],
+        note: 'Nationaal erfgoed — "Kraaikasteel" met slotgracht en koi. Bij opening naar binnen; openingstijd nog checken.',
+        mapsQuery: 'Matsumoto Castle',
+      },
+      {
+        time: 'Rond 11:00',
+        title: '🚗 Huurauto ophalen Matsumoto',
         tags: ['transit'],
-        note: 'Rechtstreeks vanaf Shinjuku, ruim 2,5 uur de bergen in. Neem een vroege trein. Vertrektijd nog checken.',
-        tip: '⚡ Stoelen vooraf reserveren — de Azusa heeft alleen gereserveerde plaatsen.',
+        note: 'Plan 45–60 min voor de auto. Internationaal rijbewijs mee!',
       },
       {
         time: 'Middag',
@@ -130,19 +124,6 @@ export const days: Day[] = [
         tags: ['food'],
         note: 'Matsumoto ligt in Nagano, het soba-hart van Japan. Koude zaru soba met tempura is de klassieker. Daarna door het kikker-thema straatje.',
         mapsQuery: 'Nawate Street Matsumoto',
-      },
-      {
-        time: 'Middag',
-        title: '🏯 Matsumoto Castle',
-        tags: ['must-see'],
-        note: 'Nationaal erfgoed — "Kraaikasteel" met slotgracht en koi. Openingstijden nog checken.',
-        mapsQuery: 'Matsumoto Castle',
-      },
-      {
-        time: 'Middag',
-        title: '🚗 Huurauto ophalen Matsumoto',
-        tags: ['transit'],
-        note: 'Plan 45–60 min voor de auto. Internationaal rijbewijs mee!',
       },
       {
         time: 'Middag',
@@ -1067,6 +1048,45 @@ export const days: Day[] = [
   },
 ]
 
+// Things taken out of a day that still need a place in the schedule.
+export const unplannedDays: Day[] = [
+  {
+    date: 'Tokyo · dag nog kiezen',
+    title: '🎮 Akihabara avond',
+    subtitle: 'Stond op 24 april; past bij de Tokyo-dagen van 2–6 mei',
+    region: 'tokyo',
+    slots: [
+      {
+        time: 'Avond',
+        title: '🎮 Akihabara Electric Town',
+        tags: ['must-see'],
+        note: 'Neon-verlicht, anime, manga, elektronica, gachapon capsule machines, arcades, maid cafés.',
+        mapsQuery: 'Akihabara Tokyo',
+      },
+    ],
+    restaurants: [
+      {
+        name: '🥩 Tonkatsu Marugo',
+        type: 'Tonkatsu',
+        tip: 'Michelin Bib Gourmand. Beste tonkatsu van Tokyo, 5 min van Akihabara. Juicy en betaalbaar.',
+        mapsUrl: mapsUrl('Tonkatsu Marugo Akihabara Tokyo'),
+      },
+      {
+        name: '🍣 Magurobito (Yodobashi Akiba 8F)',
+        type: 'Sushi',
+        tip: 'Verse sushi hoog boven Akihabara. Conveyor belt maar topkwaliteit. Uitzicht over de stad.',
+        mapsUrl: mapsUrl('Magurobito Yodobashi Akiba Tokyo'),
+      },
+      {
+        name: '🍻 Nikuya Yokocho',
+        type: 'BBQ / Wagyu',
+        tip: 'All-you-can-eat BBQ met Wagyu/Kobe beef. 1 min van station. Ideaal na lange dag shoppen.',
+        mapsUrl: mapsUrl('Nikuya Yokocho Akihabara Tokyo'),
+      },
+    ],
+  },
+]
+
 export const todoItems: TodoItem[] = [
   { text: '🪪 Internationaal rijbewijs — ANWB', urgent: true },
   {
@@ -1101,7 +1121,7 @@ export const todoItems: TodoItem[] = [
   { text: '🚗 Huurauto: ophalen Matsumoto (25 apr), inleveren Takayama (28 apr)' },
   { text: '🚲 E-bikes Shimanami Kaido huren (1 mei)' },
   { text: '🏄 Surfles Shimoda boeken (7 mei) — Engelstalige surfschool' },
-  { text: '🚆 Trein Tokyo → Matsumoto (25 apr) — Azusa, stoelen reserveren' },
+  { text: '🚆 Trein Shinjuku → Matsumoto (24 apr) — Azusa, stoelen pas na de landing reserveren' },
   { text: '🚆 Trein Tokyo → Shimoda (6 mei) en terug (9 mei)' },
   { text: '💺 Stoelen kiezen voor de vluchten (23 apr / 10 mei)' },
   { text: '🚡 Shinhotaka dagkaart (JTB Takayama)' },
@@ -1131,7 +1151,7 @@ export const stays: Stay[] = [
   {
     place: '🏯 Matsumoto — aankomst',
     when: '24–25 apr · 1 nacht',
-    note: 'Na de landing direct door naar Matsumoto. Het dagschema hierboven wordt hier nog op aangepast.',
+    note: 'Na de landing direct door naar Matsumoto. Het hotel ligt op 2 minuten lopen van het station.',
     booked: {
       name: 'Alpico Plaza Hotel',
       note: 'Deluxe Twin voor 4 (2 bedden + 2 extra bedden), alleen kamer, met gratis parkeren. Inchecken vanaf 15:00, uitchecken 10:00. Betalen in het hotel. Annuleren kost geld vanaf 2 dagen vooraf. Geboekt door Annelies.',
@@ -1270,7 +1290,7 @@ export const stays: Stay[] = [
 
 export const stayTips: string[] = [
   'Boek alles met gratis annuleren — de route is nog niet definitief.',
-  'Boek eerst de Golden Week-nachten: Onomichi, Hiroshima en Tokyo t/m 6 mei.',
+  'Boek eerst de Golden Week-nachten: Onomichi en Hiroshima. Tokyo (2–6 mei) is geboekt.',
   'Vraag bij elke boeking de bedindeling voor vier personen na.',
   'Prijzen en beschikbaarheid zijn nog niet gecheckt.',
 ]
@@ -1286,8 +1306,8 @@ export interface RouteStop {
 
 // The route in travel order, for the map. Tokyo comes back before Shimoda.
 export const routeStops: RouteStop[] = [
-  { name: 'Tokyo', when: '24–25 apr', query: 'Tokyo Station', lat: 35.6812, lng: 139.7671 },
-  { name: 'Matsumoto', when: '25 apr', query: 'Matsumoto, Nagano', lat: 36.238, lng: 137.972 },
+  { name: 'Tokyo', when: '24 apr · alleen aankomst', query: 'Tokyo Station', lat: 35.6812, lng: 139.7671 },
+  { name: 'Matsumoto', when: '24–25 apr · 1 nacht', query: 'Matsumoto, Nagano', lat: 36.238, lng: 137.972 },
   { name: 'Takayama', when: '25–28 apr', query: 'Takayama, Gifu', lat: 36.1461, lng: 137.2522 },
   { name: 'Shirakawa-go', when: '28 apr', query: 'Shirakawa-go', lat: 36.2578, lng: 136.9066 },
   { name: 'Kanazawa', when: '28–29 apr', query: 'Kanazawa', lat: 36.5613, lng: 136.6562 },

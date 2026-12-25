@@ -7,6 +7,7 @@ import {
   todoItems,
   stays,
   stayTips,
+  unplannedDays,
   routeStops,
   regionConfig,
   tagConfig,
@@ -428,7 +429,7 @@ export default function Home() {
   }
 
   // Days stay in travel order: each run of days in one region is a section.
-  // A region can come back (Tokyo is visited three times).
+  // A region can come back (Tokyo is visited more than once).
   const grouped = days.reduce<{ region: Day['region']; days: Day[] }[]>((acc, day) => {
     const last = acc[acc.length - 1]
     if (last && last.region === day.region) last.days.push(day)
@@ -482,6 +483,21 @@ export default function Home() {
           </section>
         ))}
       </div>
+
+      {/* Not yet planned */}
+      {unplannedDays.length > 0 && (
+        <div className="mt-8">
+          <h2 className="text-base font-semibold text-gray-900">📌 Nog in te plannen</h2>
+          <p className="text-xs text-gray-500 mt-1 mb-3">
+            Uit het schema gehaald, maar we willen het nog doen.
+          </p>
+          <div className="space-y-3">
+            {unplannedDays.map((day, i) => (
+              <DayCard key={i} day={day} />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Checklist */}
       <div className="mt-8">
