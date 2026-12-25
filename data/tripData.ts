@@ -1070,10 +1070,6 @@ export const days: Day[] = [
 export const todoItems: TodoItem[] = [
   { text: '🪪 Internationaal rijbewijs — ANWB', urgent: true },
   {
-    text: '🏨 Overnachting Tokyo (24–25 apr, 1 nacht)',
-    url: 'https://www.booking.com/searchresults.html?ss=Tokyo&checkin=2027-04-24&checkout=2027-04-25&group_adults=4&no_rooms=1',
-  },
-  {
     text: '🏨 Overnachting Takayama (25–28 apr, 3 nachten) — vorig jaar: Tokyu Stay Musubinoyu',
     url: 'https://www.booking.com/searchresults.html?ss=Tokyu+Stay+Hida+Takayama+Musubinoyu&checkin=2027-04-25&checkout=2027-04-28&group_adults=4&no_rooms=1',
   },
@@ -1090,11 +1086,6 @@ export const todoItems: TodoItem[] = [
     text: '🏨 Overnachting Onomichi (1–2 mei, 1 nacht) — Golden Week weekend, vroeg boeken!',
     urgent: true,
     url: 'https://www.booking.com/searchresults.html?ss=Onomichi&checkin=2027-05-01&checkout=2027-05-02&group_adults=4&no_rooms=1',
-  },
-  {
-    text: '🏨 Overnachting Tokyo (2–6 mei, 4 nachten) — Golden Week',
-    urgent: true,
-    url: 'https://www.booking.com/searchresults.html?ss=Tokyo&checkin=2027-05-02&checkout=2027-05-06&group_adults=4&no_rooms=1',
   },
   {
     text: '🏨 Overnachting Shimoda (6–9 mei, 3 nachten)',
@@ -1130,33 +1121,23 @@ export interface Stay {
   place: string
   when: string
   note: string
+  /** Set once the stay is booked; the options are then no longer shown. */
+  booked?: { name: string; note: string; url: string }
   options: StayOption[]
 }
 
-// Accommodation options per stay. Nothing here is booked yet.
+// Accommodation per stay: what is booked, and the options for the rest.
 export const stays: Stay[] = [
   {
-    place: '🏙️ Tokyo — aankomst',
+    place: '🏯 Matsumoto — aankomst',
     when: '24–25 apr · 1 nacht',
-    note: 'Buurt: Ueno/Okachimachi. Rustig landen, dicht bij Akihabara.',
-    options: [
-      {
-        name: 'MIMARU Tokyo Ueno Okachimachi',
-        note: 'Appartementhotel: kamers van ~40 m² voor vier personen met keuken. 13 min lopen naar Akihabara.',
-        url: 'https://www.booking.com/searchresults.html?ss=MIMARU+Tokyo+Ueno+Okachimachi',
-      },
-      {
-        name: 'MIMARU Tokyo Ueno East',
-        note: 'Zelfde keten: Family Apartment van ~39 m² met vier bedden en een kleine keuken.',
-        url: 'https://www.booking.com/hotel/jp/mimaru-tokyo-ueno-east.html',
-      },
-      {
-        name: 'Akihabara K',
-        note: 'Het appartement van vorig jaar. Let op: annuleren kostte toen geld.',
-        url: 'https://www.booking.com/searchresults.html?ss=Akihabara+K+Tokyo',
-        lastYear: true,
-      },
-    ],
+    note: 'Na de landing direct door naar Matsumoto. Het dagschema hierboven wordt hier nog op aangepast.',
+    booked: {
+      name: 'Alpico Plaza Hotel',
+      note: 'Deluxe Twin voor 4 (2 bedden + 2 extra bedden), alleen kamer, met gratis parkeren. Inchecken vanaf 15:00, uitchecken 10:00. Betalen in het hotel. Annuleren kost geld vanaf 2 dagen vooraf. Geboekt door Annelies.',
+      url: mapsUrl('Alpico Plaza Hotel Matsumoto'),
+    },
+    options: [],
   },
   {
     place: '🏔️ Takayama',
@@ -1226,7 +1207,12 @@ export const stays: Stay[] = [
   {
     place: '🏙️ Tokyo — midden',
     when: '2–6 mei · 4 nachten · Golden Week',
-    note: 'Ueno/Akihabara voor de Asakusa-dag, of Shibuya/Shinjuku: Shimokitazawa, Harajuku en Kichijoji liggen aan de westkant.',
+    note: 'Buurt: Ueno/Akihabara, handig voor de Asakusa-dag en voor Narita.',
+    booked: {
+      name: 'ACROSS Akihabara',
+      note: 'Familiesuite voor 2 volwassenen en 2 kinderen, zonder maaltijden. Ligt in Ueno 5-chome, tussen Ueno en Akihabara. Inchecken vanaf 16:00, uitchecken 11:00. Gratis annuleren tot en met 17 april 2027. Geboekt via Booking.com door Ruben.',
+      url: mapsUrl('ACROSS Akihabara Tokyo'),
+    },
     options: [
       {
         name: 'MIMARU Tokyo Ueno North',
